@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install -g @backthread/ci@0.2.0   # deliberately old, to prove the version nudge
+      - run: npm install -g @backthread/ci
       - run: backthread-ci
         env:
           BACKTHREAD_CLAIM: bt_b1df2ff0bbf483e07b442e26
