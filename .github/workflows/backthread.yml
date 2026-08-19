@@ -1,0 +1,23 @@
+name: Backthread
+on:
+  push:
+    branches: ["main"]
+  # So a first run can be retried without an empty commit — the connect run has to be
+  # on the default branch, and on a protected one another push is not always available.
+  workflow_dispatch:
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read   # actions/checkout only — Backthread never receives your source
+      id-token: write  # the OpenID Connect token that proves which repository this is
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g @backthread/ci
+      - run: backthread-ci
+        env:
+          BACKTHREAD_CLAIM: bt_b1df2ff0bbf483e07b442e26
